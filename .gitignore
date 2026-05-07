@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+user-data.json
+PropPilot_Backup.json
+.gemini/
+TraderManager-*/
+dist/
+build/
+node_modules/

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropPilot</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    :root {
+        --bg-color: #121212; --card-bg: #1e1e1e; --text-color: #e0e0e0;
+        --accent-color: #bb86fc; --success-color: #03dac6; --error-color: #cf6679;
+        --warning-color: #ffb74d; --border-color: #333; --blue-color: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.5; height: 100vh; overflow: hidden; transition: filter 0.2s ease; }
+    body.privacy-mode .money-value { filter: blur(6px); user-select: none; }
+    .app-container { display: flex; width: 100%; height: 100%; }
+    .sidebar { width: 250px; background-color: var(--card-bg); border-right: 1px solid var(--border-color); height: 100%; display: flex; flex-direction: column; transition: transform 0.3s ease; position: relative; z-index: 100; flex-shrink: 0; overflow: hidden; }
+    .sidebar.collapsed { transform: translateX(-100%); position: absolute; height: 100%; }
+    .sidebar-header { padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.2rem; font-weight: bold; color: var(--accent-color); white-space: nowrap; }
+    .sidebar-close-btn { background: none; border: none; color: #aaa; font-size: 1.5rem; cursor: pointer; }
+    .sidebar-open-btn { position: fixed; top: 10px; left: 10px; z-index: 50; background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 8px 12px; border-radius: 4px; cursor: pointer; display: none; }
+    .nav-btn { background: none; border: none; color: #aaa; text-align: left; padding: 12px 20px; cursor: pointer; font-size: 0.95rem; transition: all 0.2s; border-left: 4px solid transparent; width: 100%; white-space: nowrap; }
+    .nav-btn:hover { background: #252525; color: #fff; }
+    .nav-btn.active { background: #252525; color: var(--accent-color); border-left-color: var(--accent-color); font-weight: bold; }
+    .nav-section-title { padding: 20px 20px 10px; font-size: 0.7rem; color: #555; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+    .sidebar-footer { margin-top: auto; padding: 15px; border-top: 1px solid var(--border-color); }
+    .privacy-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: #aaa; }
+    .switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .4s; border-radius: 20px; }
+    .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--accent-color); }
+    input:checked + .slider:before { transform: translateX(20px); }
+    .main-area { flex: 1; overflow-y: auto; position: relative; width: 100%; }
+    .section { display: none; padding: 20px; animation: fadeIn 0.3s; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    h2 { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); font-size: 1.2rem; }
+    h3 { margin-bottom: 10px; color: #fff; font-size: 1rem; }
+    .card { background: var(--card-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); }
+    input, select, textarea { width: 100%; padding: 8px; background: #2c2c2c; border: 1px solid var(--border-color); color: var(--text-color); border-radius: 4px; font-size: 0.9rem; margin-bottom: 8px; }
+    label { display: block; margin-bottom: 4px; font-size: 0.85rem; color: #aaa; }
+    .btn { background: var(--accent-color); color: #000; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; font-size: 0.9rem; }
+    .btn:hover { opacity: 0.9; }
+    .btn-secondary { background: #3d5afe; color: #fff; }
+    .btn-danger { background: var(--error-color); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border-color); color: #aaa; padding: 5px 10px; width: auto; font-size: 0.8rem; }
+    .btn-small { padding: 4px 8px; font-size: 0.75rem; width: auto; }
+    .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .stat-card { text-align: center; }
+    .stat-value { font-size: 1.5rem; font-weight: bold; margin: 5px 0; }
+    .stat-label { font-size: 0.75rem; color: #aaa; text-transform: uppercase; }
+    .rep-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 20px; }
+    .rep-filters > div { flex: 1; min-width: 140px; }
+    .tabs-container { display: flex; gap: 2px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { padding: 8px 16px; background: transparent; border: 1px solid transparent; border-bottom: none; color: #6b7280; cursor: pointer; font-size: 0.85rem; border-radius: 8px 8px 0 0; margin-bottom: -1px; font-weight: 500; }
+    .tab-btn:hover { color: #d1d5db; }
+    .tab-btn.active { background: var(--card-bg); color: var(--text-color); border-color: var(--border-color); border-bottom-color: var(--card-bg); }
+    .dash-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+    .dash-cal-day { aspect-ratio: 1; background: var(--bg-color); border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 0.75rem; cursor: pointer; border: 1px solid transparent; position: relative; color: var(--text-color); }
+    .dash-cal-day:hover { border-color: var(--accent-color); }
+    .dash-cal-day.today { border: 1px solid var(--accent-color); }
+    .dash-cal-day.has-pnl.positive { background: rgba(3, 218, 198, 0.15); color: var(--success-color); }
+    .dash-cal-day.has-pnl.negative { background: rgba(207, 66, 121, 0.15); color: var(--error-color); }
+    .dash-cal-day-name { font-size: 0.65rem; color: #555; text-align: center; padding: 2px 0; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: flex-start; z-index: 2000; padding-top: 20px; overflow-y: auto; }
+    .modal-large { background: var(--card-bg); width: 900px; max-width: 95%; border-radius: 8px; position: relative; padding: 20px; margin-bottom: 20px; }
+    .close-btn { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+    .accounts-section { margin-bottom: 30px; }
+    .section-title { font-size: 1rem; color: #fff; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .section-count { background: var(--accent-color); color: #000; font-size: 0.7rem; padding: 2px 6px; border-radius: 10px; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+    .status-badge { padding: 3px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: bold; }
+    .status-funded { background: rgba(3, 218, 198, 0.2); color: var(--success-color); }
+    .status-challenge { background: rgba(255, 193, 7, 0.2); color: #ffc107; }
+    .status-lost { background: rgba(207, 66, 121, 0.2); color: var(--error-color); }
+    .rules-box { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #333; font-size: 0.8rem; color: #aaa; }
+    .rule-item { display: flex; justify-content: space-between; margin-bottom: 2px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 900px) {
+        .summary-cards-journal { grid-template-columns: repeat(2, 1fr); }
+        .charts-container { grid-template-columns: 1fr; }
+        .filter-bar { flex-direction: column; align-items: flex-start; }
+        .stats-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+        .sidebar { position: absolute; }
+    }
+</style>
+</head>
+<body>
+
+<button class="sidebar-open-btn" id="openSidebarBtn" onclick="toggleSidebar()">☰ Menú</button>
+
+<div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">PropPilot</div>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()">×</button>
+        </div>
+        <div style="padding: 0 15px 15px 15px; border-bottom: 1px solid #333; margin-bottom: 15px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="tier-badge" style="background:#333; color:#aaa; padding:2px 8px; border-radius:12px; font-size:0.7rem; font-weight:bold;">🆓 FREE</span>
+            <div id="tier-info" style="text-align:right;"></div>
+        </div>
+        
+        <button class="nav-btn active" onclick="showSection('dashboard')" data-i18n="nav_dashboard">📊 Dashboard</button>
+        <button class="nav-btn" onclick="showSection('diarioSesion')" data-i18n="nav_diary">📅 Session Diary</button>
+        <div class="nav-section-title" data-i18n="nav_funding">Funding Management</div>
+        <button class="nav-btn" onclick="showSection('cuentas')" data-i18n="nav_accounts">📁 Accounts</button>
+        <button class="nav-btn" onclick="showSection('operativa')" data-i18n="nav_load">📝 Load Trade</button>
+        <button class="nav-btn" onclick="showSection('dineroReal')" data-i18n="nav_real">💰 Real Money</button>
+        <div class="nav-section-title" data-i18n="nav_strategy">My Strategy</div>
+        <button class="nav-btn" onclick="showSection('estadistica')" data-i18n="nav_journal">📉 Journal</button>
+        <div class="nav-section-title" data-i18n="nav_system">System</div>
+        <button class="nav-btn" onclick="showSection('configuracion')" data-i18n="nav_config">⚙️ Settings</button>
+        <button class="nav-btn" onclick="showSection('seguridad')" data-i18n="nav_security">🔒 Security</button>
+
+        <div class="sidebar-footer">
+            <div class="privacy-toggle">
+                <span data-i18n="privacy_mode">Privacy Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="privacy-toggle" onchange="togglePrivacyMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section active">
+            <h2 data-i18n="dash_title">General Summary</h2>
+            <div class="summary-cards">
+                <div class="card stat-card purple">
+                    <div class="stat-label" data-i18n="dash_net">Real Net Balance</div>
+                    <div class="stat-value money-value" id="stat-neto">$0</div>
+                </div>
+                <div class="card stat-card red">
+                    <div class="stat-label" data-i18n="dash_inv">Total Invested</div>
+                    <div class="stat-value money-value" id="stat-invertido">$0</div>
+                </div>
+                <div class="card stat-card green">
+                    <div class="stat-label" data-i18n="dash_ret">Total Withdrawn</div>
+                    <div class="stat-value money-value" id="stat-retirado">$0</div>
+                </div>
+            </div>
+            <div class="summary-cards">
+                <div class="card stat-card blue">
+                    <div class="stat-label" data-i18n="dash_funded">Managed Capital (Funded)</div>
+                    <div class="stat-value money-value" id="stat-capital-funded">$0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label" data-i18n="dash_chal">Capital in Challenges</div>
+                    <div class="stat-value money-value" id="stat-capital-challenge">$0</div>
+                </div>
+                <div class="card stat-card green">
+                    <div class="stat-label" data-i18n="dash_pnl_mes">Monthly Performance (Funded)</div>
+                    <div class="stat-value money-value" id="stat-pnl-mes">$0</div>
+                </div>
+            </div>
+
+            <!-- REPORTES INTEGRADO -->
+            <div class="card" style="margin-top: 20px;">
+                <h3 data-i18n="rep_title">Performance Reports</h3>
+                <div class="rep-filters">
+                    <div>
+                        <label data-i18n="rep_status">Status</label>
+                        <select id="rep-status" onchange="renderDashboardReports()">
+                            <option value="funded" data-i18n="rep_funded">Funded</option>
+                            <option value="challenge" data-i18n="rep_challenge">Challenge</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="rep_from">From</label>
+                        <input type="date" id="rep-from" onchange="renderDashboardReports()">
+                    </div>
+                    <div>
+                        <label data-i18n="rep_to">To</label>
+                        <input type="date" id="rep-to" onchange="renderDashboardReports()">
+                    </div>
+                    <button class="btn btn-outline" onclick="clearDashFilters()" data-i18n="rep_clear">Clear</button>
+                </div>
+
+                <div class="summary-cards" style="margin-bottom: 20px;">
+                    <div class="stat-card"><div class="stat-label" data-i18n="rep_net_pnl">Net Total P&L</div><div class="stat-value money-value" id="rep-total-pnl">$0.00</div></div>
+                    <div class="stat-card"><div class="stat-label" data-i18n="rep_manual_pnl">Manual P&L</div><div class="stat-value money-value" id="rep-manual-pnl">$0.00</div></div>
+                    <div class="stat-card"><div class="stat-label" data-i18n="rep_algo_pnl">Algo P&L</div><div class="stat-value money-value" id="rep-algo-pnl">$0.00</div></div>
+                    <div class="stat-card"><div class="stat-label">Win Rate (M)</div><div class="stat-value" id="rep-wr">0%</div></div>
+                    <div class="stat-card"><div class="stat-label">Profit Factor (M)</div><div class="stat-value" id="rep-pf">0.00</div></div>
+                </div>
+
+                <div class="grid" style="grid-template-columns: 2fr 1fr;">
+                    <div class="card" style="height: 250px;">
+                        <canvas id="repEquityChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3 data-i18n="rep_stats">Statistics</h3>
+                        <div class="rules-box">
+                             <div class="rule-item"><span data-i18n="rep_total_trades">Total Trades:</span> <span id="rep-total-trades">0</span></div>
+                             <div class="rule-item"><span data-i18n="rep_wins">Winners:</span> <span id="rep-wins" style="color:var(--success-color)">0</span></div>
+                             <div class="rule-item"><span data-i18n="rep_losses">Losers:</span> <span id="rep-losses" style="color:var(--error-color)">0</span></div>
+                             <div class="rule-item"><span data-i18n="rep_avg_win">Avg Win:</span> <span class="money-value" id="rep-avg-win">$0</span></div>
+                             <div class="rule-item"><span data-i18n="rep_avg_loss">Avg Loss:</span> <span class="money-value" id="rep-avg-loss">$0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIARIO DE SESION -->
+        <div id="diarioSesion" class="section">
+            <h2 data-i18n="diary_title">Session Diary (Funded)</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <button class="btn btn-outline" onclick="navSessionCal(-1)" data-i18n="diary_prev">&lt; Previous Month</button>
+                <strong id="session-month-label" style="font-size: 1.2rem;">Current Month</strong>
+                <button class="btn btn-outline" onclick="navSessionCal(1)" data-i18n="diary_next">Next Month &gt;</button>
+            </div>
+            <div id="session-diary-container" class="card" style="background:var(--card-bg);"></div>
+        </div>
+
+        <!-- CUENTAS -->
+        <div id="cuentas" class="section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2 style="border:none; margin:0;" data-i18n="accounts_title">My Accounts</h2>
+                <button class="btn" style="width:auto" onclick="openAccountModal()" data-i18n="accounts_new">+ New Account</button>
+            </div>
+            <div class="accounts-section" id="section-funded">
+                <div class="section-title"><span data-i18n="accounts_funded">Funded</span> <span class="section-count" id="count-funded">0</span></div>
+                <div class="grid" id="grid-funded"></div>
+            </div>
+            <div class="accounts-section" id="section-challenge">
+                <div class="section-title"><span data-i18n="accounts_challenge">Challenge</span> <span class="section-count" id="count-challenge">0</span></div>
+                <div class="grid" id="grid-challenge"></div>
+            </div>
+            <div class="accounts-section" id="section-lost">
+                <div class="section-title"><span data-i18n="accounts_lost">Lost</span> <span class="section-count" id="count-lost">0</span></div>
+                <div class="grid" id="grid-lost"></div>
+            </div>
+        </div>
+        <!-- CARGAR TRADE -->
+        <div id="operativa" class="section">
+            <h2 data-i18n="load_title">Quick Log</h2>
+            <div class="card" style="margin-bottom: 20px; background: #252525;">
+                <h3 data-i18n="load_mt5_title">Import from MT5</h3>
+                <label data-i18n="load_mt5_label">Which account do you want to load trades to?</label>
+                <select id="import-acc-select" style="margin-bottom: 10px;">
+                    <option value="" disabled selected data-i18n="load_select_acc">Select account...</option>
+                </select>
+                <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 10px;" data-i18n="load_mt5_desc">Export your MT5 history as <strong>Excel (XLSX)</strong> and import it here.</p>
+                <button class="btn btn-secondary" onclick="handleMT5Import()" data-i18n="load_btn_import">📂 Import MT5 Excel</button>
+                <div id="import-status" style="margin-top: 10px; font-size: 0.8rem; color: var(--accent-color);"></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                <div class="card">
+                    <h3 data-i18n="load_new_trade">New Trade</h3>
+                    <label data-i18n="load_acc">Account</label>
+                    <select id="op-account-select"></select>
+                    <label data-i18n="load_date">Date</label>
+                    <input type="date" id="op-date">
+                    <label data-i18n="load_type">Type</label>
+                    <select id="op-type" onchange="toggleOperativaView()">
+                        <option value="manual" data-i18n="load_manual">Manual</option>
+                        <option value="algo" data-i18n="load_algo">Algo</option>
+                    </select>
+                    
+                    <div id="manual-form">
+                        <div class="form-row">
+                            <div><label data-i18n="load_instrument">Instrument</label><select id="op-instrument"></select></div>
+                            <div><label data-i18n="load_dir">Direction</label><select id="op-direction"><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
+                        </div>
+                        <div class="form-row">
+                            <div><label data-i18n="load_gross">Gross Profit ($)</label><input type="number" id="op-result" placeholder="150"></div>
+                            <div><label data-i18n="load_comms">Commission ($)</label><input type="number" id="op-commission" placeholder="-2.50" value="0"></div>
+                        </div>
+                        <div style="margin-bottom:8px"><label data-i18n="load_swap">Swap ($)</label><input type="number" id="op-swap" value="0"></div>
+                        <button class="btn btn-secondary" style="margin-top:10px;" onclick="saveTradeFondeo()" data-i18n="load_save_manual">Save Manual</button>
+                    </div>
+
+                    <div id="algo-form" style="display:none;">
+                        <label data-i18n="load_algo_net">Daily Net Result ($)</label>
+                        <input type="number" id="op-algo-result">
+                        <div class="form-row">
+                            <div><label data-i18n="load_algo_tps">TPs</label><input type="number" id="op-tps"></div>
+                            <div><label data-i18n="load_algo_sls">SLs</label><input type="number" id="op-sls"></div>
+                        </div>
+                        <button class="btn btn-secondary" style="margin-top:10px;" onclick="saveAlgoSession()" data-i18n="load_save_algo">Save Algo</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="load_history">Recent History</h3>
+                    <div id="recent-fondeo-trades" style="max-height:400px; overflow-y:auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DINERO REAL -->
+        <div id="dineroReal" class="section">
+            <h2 data-i18n="real_title">Capital Flow (Real)</h2>
+            <div class="card" style="margin-bottom:20px;">
+                <h3 data-i18n="real_log">Log Movement</h3>
+                <div class="form-row">
+                    <div>
+                        <label data-i18n="real_type">Type</label>
+                        <select id="flow-type" onchange="toggleFlowForms()">
+                            <option value="expense" data-i18n="real_type_expense">Expense (Challenge Buy)</option>
+                            <option value="withdrawal" data-i18n="real_type_withdrawal">Withdrawal (Payout)</option>
+                        </select>
+                    </div>
+                    <div><label data-i18n="real_date">Date</label><input type="date" id="flow-date"></div>
+                </div>
+
+                <div id="form-expense">
+                    <label data-i18n="real_exp_acc">Which account did you buy?</label>
+                    <input type="text" id="flow-expense-desc" placeholder="Ex: FTMO 100k">
+                    <label data-i18n="real_exp_amount">Amount ($)</label>
+                    <input type="number" id="flow-expense-amount">
+                    <button class="btn" onclick="saveExpense()" data-i18n="real_btn_exp">Log Expense</button>
+                </div>
+
+                <div id="form-withdrawal" style="display:none;">
+                    <label data-i18n="real_with_acc">Source Account</label>
+                    <select id="flow-acc-id"></select>
+                    <label data-i18n="real_with_amount">Total Amount Withdrawn ($)</label>
+                    <input type="number" id="flow-amount" placeholder="Total amount" oninput="updateNetPreview()">
+                    <div class="form-row">
+                        <div><label data-i18n="real_with_split">Split % (Your %)</label><input type="number" id="flow-split" placeholder="80" value="80" oninput="updateNetPreview()"></div>
+                        <div><label data-i18n="real_with_net">Your Net Profit ($)</label><input type="text" id="flow-net-preview" readonly style="background:#333; color:#aaa;"></div>
+                    </div>
+                    <button class="btn" onclick="saveWithdrawal()" data-i18n="real_btn_with">Log Withdrawal</button>
+                </div>
+            </div>
+
+            <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="card">
+                    <h3 data-i18n="real_exp_history">Expense History</h3>
+                    <div id="expense-list" style="max-height:300px; overflow-y:auto;"></div>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="real_with_history">Payout History</h3>
+                    <div id="payout-list" style="max-height:300px; overflow-y:auto;"></div>
+                </div>
+            </div>
+        </div>
+        <!-- ESTADISTICA (JOURNAL) -->
+        <div id="estadistica" class="section">
+            <div class="journal-container">
+                <header><h1 data-i18n="journal_title">Trading Journal</h1></header>
+                <section class="filter-bar" style="background:#1e1e1e; border:1px solid #333; padding:10px 20px; border-radius:8px; margin-bottom:20px; display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+                    <h3 style="margin:0" data-i18n="journal_filter">Filter by date:</h3>
+                    <div style="display:flex; align-items:center; gap:8px;"><label style="margin:0" data-i18n="journal_from">From:</label><input type="date" id="filterStart" style="width:140px"></div>
+                    <div style="display:flex; align-items:center; gap:8px;"><label style="margin:0" data-i18n="journal_to">To:</label><input type="date" id="filterEnd" style="width:140px"></div>
+                    <button class="btn-filter" style="background:#3d5afe; border:none; color:#fff; padding:6px 15px; border-radius:4px; cursor:pointer;" onclick="applyFilter()" data-i18n="journal_btn_filter">Filter</button>
+                    <button class="btn-clear" style="background:#555; border:none; color:#fff; padding:6px 15px; border-radius:4px; cursor:pointer;" onclick="clearFilter()" data-i18n="journal_btn_clear">Clear</button>
+                </section>
+                <div class="journal-main-content" style="display:grid; grid-template-columns: 350px 1fr; gap:20px;">
+                     <section class="input-panel" style="background:#1e1e1e; padding:20px; border-radius:8px; border:1px solid #333;">
+                        <h2 data-i18n="journal_load">Log Trade</h2>
+                        <form id="tradeForm">
+                            <div><label data-i18n="journal_f_date">Date</label><input type="date" id="date" required></div>
+                            <div><label data-i18n="journal_f_time">Time</label><input type="time" id="time" required></div>
+                            <div><label data-i18n="journal_f_asset">Asset</label><select id="asset" required></select></div>
+                            <div><label data-i18n="journal_f_dir">Direction</label><select id="direction" required><option value="Buy" data-i18n="journal_dir_buy">Buy</option><option value="Sell" data-i18n="journal_dir_sell">Sell</option></select></div>
+                            <div><label id="zone-label" data-i18n="journal_f_criteria">Entry Criteria</label><select id="zone" required></select></div>
+                            <div><label data-i18n="journal_f_result">Result</label><select id="resultType" required></select></div>
+                            <div><label data-i18n="journal_f_pnl">P&L ($)</label><input type="number" id="pnl" step="0.01" placeholder="Ex: 30.00" required></div>
+                            <div><label data-i18n="journal_f_img">Image Link</label><input type="url" id="imageLink"></div>
+                            <input type="hidden" id="tradeId">
+                            <button type="submit" id="submitBtn" class="journal-btn" style="width:100%; padding:10px; background:var(--accent-color); color:#000; border:none; border-radius:4px; font-weight:bold; cursor:pointer;" data-i18n="journal_btn_submit">Log Trade</button>
+                        </form>
+                    </section>
+                    <section class="stats-panel">
+                        <div class="stats-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                            <h2 style="margin-bottom:0; border:none;" data-i18n="journal_summary">Summary</h2>
+                            <div style="display:flex; align-items:center; gap:8px; background:#252525; padding:5px 10px; border-radius:4px;">
+                                <label style="font-size:0.8rem; color:#aaa; white-space:nowrap; margin:0">Balance: $</label>
+                                <input type="number" id="accountBalanceInput" value="5000" step="100" style="width:90px; padding:4px; font-size:0.85rem; margin:0">
+                            </div>
+                        </div>
+                        <div class="summary-cards-journal" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:15px;">
+                            <div class="card journal-card green" style="padding:10px; text-align:center; border-top:3px solid var(--success-color)"><span style="font-size:0.75rem; color:#aaa; text-transform:uppercase">Total Trades</span><span style="display:block; font-size:1.2rem; font-weight:bold; margin-top:2px" id="totalTrades">0</span></div>
+                            <div class="card journal-card green" style="padding:10px; text-align:center; border-top:3px solid var(--success-color)"><span style="font-size:0.75rem; color:#aaa; text-transform:uppercase" id="label-tp">Wins</span><span style="display:block; font-size:1.2rem; font-weight:bold; margin-top:2px" id="totalTP">0</span></div>
+                            <div class="card journal-card red" style="padding:10px; text-align:center; border-top:3px solid var(--error-color)"><span style="font-size:0.75rem; color:#aaa; text-transform:uppercase" id="label-sl">Losses</span><span style="display:block; font-size:1.2rem; font-weight:bold; margin-top:2px" id="totalSL">0</span></div>
+                            <div class="card journal-card orange" style="padding:10px; text-align:center; border-top:3px solid var(--warning-color)"><span style="font-size:0.75rem; color:#aaa; text-transform:uppercase" id="label-neutral">Neutral</span><span style="display:block; font-size:1.2rem; font-weight:bold; margin-top:2px" id="totalFuga">0</span></div>
+                            <div class="card journal-card blue" style="padding:10px; text-align:center; border-top:3px solid var(--blue-color)"><span style="font-size:0.75rem; color:#aaa; text-transform:uppercase">Win Rate</span><span style="display:block; font-size:1.2rem; font-weight:bold; margin-top:2px" id="winRate">0%</span></div>
+                            <div class="card journal-card purple" style="padding:10px; text-align:center; border-top:3px solid var(--accent-color)"><span style="font-size:0.75rem; color:#aaa; text-transform:uppercase">P&L Total</span><span style="display:block; font-size:1.2rem; font-weight:bold; margin-top:2px" class="money-value" id="totalPnl">$0.00</span><span style="font-size:0.7rem; color:#888" id="pnlPercent">(0.00%)</span></div>
+                        </div>
+                    </section>
+                </div>
+                <!-- JOURNAL ADVANCED AREA (blurred for Free users) -->
+                <div id="journal-advanced-area" style="position:relative; min-height:400px; margin-top:20px;">
+                    <div id="journal-advanced-content">
+                        <div class="detailed-stats" style="background:#1e1e1e; padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;"><h3 style="font-size:0.9rem; margin-bottom:8px; color:#ccc">Stats by Result</h3><div id="resultByAssetTable"></div></div>
+                        <div class="asset-stats" style="background:#1e1e1e; padding:10px; border-radius:6px; margin-bottom:10px; border:1px solid #333;"><h3 style="font-size:0.9rem; margin-bottom:8px; color:#ccc">By Asset</h3><table class="stats-table" style="width:100%; border-collapse:collapse; font-size:0.85rem"><thead><tr style="border-bottom:1px solid #333"><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Asset</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Total</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">TP</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">SL</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Win %</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">P&L</th></tr></thead><tbody id="assetTableBody"></tbody></table></div>
+                        
+                        <section class="charts-section" style="margin-bottom:30px;">
+                            <h2>Charts</h2>
+                            <div class="charts-container" style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                                <div class="chart-box" style="background:#1e1e1e; padding:15px; border-radius:8px; border:1px solid #333; height:300px;"><canvas id="equityCurve"></canvas></div>
+                                <div class="chart-box" style="background:#1e1e1e; padding:15px; border-radius:8px; border:1px solid #333; height:300px;"><canvas id="resultDistribution"></canvas></div>
+                            </div>
+                        </section>
+                        
+                        <section class="history-section card" style="border:none; background:transparent;">
+                            <h2>Trade History</h2>
+                            <div style="overflow-x:auto;"><table class="history-table" style="width:100%; border-collapse:collapse; font-size:0.85rem"><thead><tr style="border-bottom:1px solid #333"><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Date</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Time</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Asset</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Dir.</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Criteria</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Result</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">P&L</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Img</th><th style="color:#aaa; font-size:0.75rem; text-align:left; padding:6px 4px">Actions</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+                        </section>
+                    </div>
+                    
+                    <!-- OVERLAY PRO -->
+                    <div id="journal-pro-overlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(18,18,18,0.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:10; flex-direction:column; justify-content:center; align-items:center; border-radius:8px; text-align:center;">
+                        <span style="font-size:3rem; margin-bottom:10px;">🔒</span>
+                        <h3 style="color:#fff; margin-bottom:10px;">Advanced Analytics (Pro)</h3>
+                        <p style="color:#ccc; margin-bottom:20px; font-size:0.9rem; max-width:300px;">Unlock detailed asset breakdowns, result distributions, equity curves and full trade history.</p>
+                        <button class="btn" onclick="showUpgradeModal()" style="background:linear-gradient(135deg, #bb86fc, #6200ee); color:#fff; padding:12px 30px; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Unlock Pro</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONFIGURACION -->
+        <div id="configuracion" class="section">
+            <h2 data-i18n="config_title">⚙️ Settings</h2>
+            <p style="margin-bottom: 20px; color: #aaa;" data-i18n="config_desc">Customize your assets, result types, and entry criteria. These will be used in the Journal and Load Trade.</p>
+            <div id="config-content"></div>
+        </div>
+
+        <!-- SECCION SEGURIDAD (NUEVA) -->
+        <div id="seguridad" class="section">
+            <h2 data-i18n="sec_title">Security & Backup</h2>
+            <p style="margin-bottom: 20px; color: #aaa;" data-i18n="sec_desc">Here you can save a backup of all your data (Accounts, Trades, Diary, Journal) in a JSON file.<br>We recommend saving this file in Google Drive or Dropbox.</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="card" style="text-align:center; border-color: var(--success-color);">
+                    <h3 style="color: var(--success-color);" data-i18n="sec_backup_title">💾 Create Backup</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;" data-i18n="sec_backup_desc">Download a file with all your current data.</p>
+                    <button class="btn" style="background: var(--success-color); color: #000; font-weight:bold;" onclick="downloadBackup()" data-i18n="sec_btn_backup">Download Backup File</button>
+                </div>
+                <div class="card" style="text-align:center; border-color: var(--warning-color);">
+                    <h3 style="color: var(--warning-color);" data-i18n="sec_restore_title">📂 Restore Backup</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;" data-i18n="sec_restore_desc">Load a backup file to recover your data.</p>
+                    <button class="btn" style="background: var(--warning-color); color: #000; font-weight:bold;" onclick="uploadBackup()" data-i18n="sec_btn_restore">Load Backup File</button>
+                </div>
+            </div>
+            <div id="backup-status" style="margin-top: 20px; text-align: center; font-weight: bold;"></div>
+
+            <!-- LICENSE MANAGEMENT -->
+            <h2 style="margin-top:40px;" data-i18n="sec_license_title">License Management</h2>
+            <div class="card" style="margin-top:10px;">
+                <div id="license-info-display">
+                    <!-- Dynamic content from renderer.js -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL CUENTA -->
+<div id="accountModal" class="modal-overlay">
+    <div class="modal-large" style="width: 400px;">
+        <button class="close-btn" onclick="closeAccModal()">&times;</button>
+        <h3 style="margin-bottom:20px;" data-i18n="modal_acc_title">Account Details</h3>
+        <label data-i18n="modal_acc_firm">Prop Firm</label>
+        <input type="text" id="acc-firm">
+        <div class="form-row">
+            <div><label data-i18n="modal_acc_size">Size ($)</label><input type="number" id="acc-size"></div>
+            <div><label data-i18n="modal_acc_cost">Cost ($)</label><input type="number" id="acc-cost"></div>
+        </div>
+        <label data-i18n="modal_acc_login">Login / Account No.</label>
+        <input type="text" id="acc-login" placeholder="Optional" data-i18n="modal_acc_login_ph">
+        <label data-i18n="modal_acc_status">Status</label>
+        <select id="acc-status" onchange="togglePhaseSelector()">
+            <option value="challenge" data-i18n="modal_acc_st_chal">Challenge</option>
+            <option value="funded" data-i18n="modal_acc_st_fun">Funded</option>
+            <option value="lost" data-i18n="modal_acc_st_lost">Lost</option>
+        </select>
+        <div id="phase-container">
+            <label data-i18n="modal_acc_phase">Current Phase</label>
+            <select id="acc-phase"><option value="1" data-i18n="modal_acc_ph1">Phase 1</option><option value="2" data-i18n="modal_acc_ph2">Phase 2</option></select>
+        </div>
+        <div id="objective-container">
+            <label data-i18n="modal_acc_target">Profit Target (%)</label>
+            <input type="number" id="acc-objective" placeholder="10">
+        </div>
+        <h4 style="margin-top:15px; color:var(--accent-color);" data-i18n="modal_acc_rules">Rules</h4>
+        <div class="form-row">
+            <div><label>Max DD (%)</label><input type="number" id="acc-maxdd"></div>
+            <div><label>Daily DD (%)</label><input type="number" id="acc-dailydd"></div>
+        </div>
+        <label data-i18n="modal_acc_minwd">Minimum Withdrawal ($)</label>
+        <input type="number" id="acc-minwd">
+        
+        <input type="hidden" id="acc-id">
+        <button class="btn" style="margin-top:20px;" onclick="saveAccount()" data-i18n="modal_btn_save">Save</button>
+        <button class="btn btn-danger" style="margin-top:10px; display:none;" id="btn-del-acc" onclick="deleteAccount()" data-i18n="modal_btn_del">Delete Account</button>
+    </div>
+</div>
+
+<!-- MODAL DETALLE CUENTA -->
+<div id="detailModal" class="modal-overlay">
+    <div class="modal-large">
+        <button class="close-btn" onclick="closeDetailModal()">&times;</button>
+        <div id="detail-content"></div>
+    </div>
+</div>
+
+<!-- SETUP WIZARD MODAL -->
+<div id="setupWizardModal" class="modal-overlay" style="display:none; z-index:9999;">
+    <div class="modal-large" style="width:600px; text-align:center;">
+        <h2 style="border:none; color:var(--accent-color); font-size:1.5rem; margin-bottom:5px;" data-i18n="wiz_title">🚀 Welcome to PropPilot</h2>
+        <p style="color:#aaa; margin-bottom:25px;" data-i18n="wiz_desc">To get started, choose a template that fits your trading style. You can change it later in ⚙️ Settings.</p>
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px;">
+            <div class="card" style="cursor:pointer; border:2px solid transparent; transition:border 0.2s;" onmouseover="this.style.borderColor='var(--accent-color)'" onmouseout="this.style.borderColor='transparent'" onclick="applyWizardTemplate('forex')">
+                <div style="font-size:2rem; margin-bottom:8px;">📊</div>
+                <h3 style="margin-bottom:5px;">Forex</h3>
+                <p style="font-size:0.8rem; color:#888;">XAUUSD, EURUSD, GBPUSD, USDJPY<br>Setups: S/R, Trend, Breakout</p>
+            </div>
+            <div class="card" style="cursor:pointer; border:2px solid transparent; transition:border 0.2s;" onmouseover="this.style.borderColor='var(--accent-color)'" onmouseout="this.style.borderColor='transparent'" onclick="applyWizardTemplate('crypto')">
+                <div style="font-size:2rem; margin-bottom:8px;">🪙</div>
+                <h3 style="margin-bottom:5px;">Crypto</h3>
+                <p style="font-size:0.8rem; color:#888;">BTC, ETH, SOL, XRP<br>Spot, Long/Short Leverage</p>
+            </div>
+            <div class="card" style="cursor:pointer; border:2px solid transparent; transition:border 0.2s;" onmouseover="this.style.borderColor='var(--accent-color)'" onmouseout="this.style.borderColor='transparent'" onclick="applyWizardTemplate('futures')">
+                <div style="font-size:2rem; margin-bottom:8px;">📉</div>
+                <h3 style="margin-bottom:5px;" data-i18n="wiz_fut">Futures</h3>
+                <p style="font-size:0.8rem; color:#888;">ES, NQ, YM, CL, GC<br>Order Flow, Price Action</p>
+            </div>
+            <div class="card" style="cursor:pointer; border:2px solid transparent; transition:border 0.2s;" onmouseover="this.style.borderColor='var(--accent-color)'" onmouseout="this.style.borderColor='transparent'" onclick="applyWizardTemplate('custom')">
+                <div style="font-size:2rem; margin-bottom:8px;">🔧</div>
+                <h3 style="margin-bottom:5px;" data-i18n="wiz_cust">Custom</h3>
+                <p style="font-size:0.8rem; color:#888;" data-i18n="wiz_cust_desc">Start from scratch<br>Configure everything manually</p>
+            </div>
+        </div>
+        <button class="btn btn-outline" onclick="userConfig.setupDone=true; saveUserConfig(userConfig); closeSetupWizard();" style="font-size:0.85rem;" data-i18n="wiz_skip">Skip for now (use default values)</button>
+    </div>
+</div>
+
+<!-- UPGRADE MODAL -->
+<div id="upgradeModal" class="modal-overlay" style="display:none; z-index:9999;">
+    <div class="modal-large" style="width: 450px; text-align: center; border: 1px solid #444; background: #1a1a1a;">
+        <button class="close-btn" onclick="closeUpgradeModal()">&times;</button>
+        <div style="font-size: 3rem; margin-bottom: 10px;">🚀</div>
+        <h2 style="border:none; color:var(--accent-color); font-size:1.8rem; margin-bottom:10px;" data-i18n="upg_title">Upgrade to Pro</h2>
+        <p id="upgrade-message" style="margin-bottom:20px; color:#aaa; font-size:0.95rem;"></p>
+        
+        <div style="text-align:left; background:#252525; padding:20px; border-radius:12px; margin-bottom:25px; border: 1px solid #333;">
+            <h3 style="font-size:1rem; margin-bottom:15px; color:#fff;" data-i18n="upg_incl">Everything in Pro:</h3>
+            <ul style="list-style:none; padding:0; color:#ccc; font-size:0.9rem; line-height:2;">
+                <li><span style="color:var(--success-color); margin-right:8px;">✓</span> <span data-i18n="upg_li1">Unlimited funding accounts</span></li>
+                <li><span style="color:var(--success-color); margin-right:8px;">✓</span> <span data-i18n="upg_li2">Unlimited manual & algo trades</span></li>
+                <li><span style="color:var(--success-color); margin-right:8px;">✓</span> <span data-i18n="upg_li3">Automatic MT5 import</span></li>
+                <li><span style="color:var(--success-color); margin-right:8px;">✓</span> <span data-i18n="upg_li4">Advanced Journal & Stats</span></li>
+                <li><span style="color:var(--success-color); margin-right:8px;">✓</span> <span data-i18n="upg_li5">Priority Support & Updates</span></li>
+            </ul>
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <button onclick="window.open('https://prop-pilot.gumroad.com/l/pro', '_blank')" class="btn" style="background:linear-gradient(135deg, #bb86fc, #6200ee); width:100%; padding:14px; font-size:1.1rem; font-weight:bold; box-shadow: 0 4px 15px rgba(98,0,238,0.3);" data-i18n="upg_btn_buy">Get Pro License ($49)</button>
+            <p style="font-size:0.8rem; color:#666; margin-top:8px;" data-i18n="upg_one_time">One-time payment. Lifetime access.</p>
+        </div>
+
+        <div style="border-top:1px solid #333; padding-top:20px; text-align:left;">
+            <label style="font-size:0.85rem; color:#aaa;" data-i18n="upg_already_have">Already have a license key?</label>
+            <div style="display:flex; gap:10px; margin-top:8px;">
+                <input type="text" id="license-key-input" placeholder="XXXX-XXXX-XXXX-XXXX" style="flex:1; background:#111; border:1px solid #444; color:#fff; padding:10px; border-radius:6px;">
+                <button class="btn btn-secondary" id="btn-activate-license" onclick="tryActivateKey()" style="padding:0 20px;" data-i18n="upg_btn_activate">Activate</button>
+            </div>
+            <div id="license-status" style="font-size:0.8rem; margin-top:10px; font-weight:bold; text-align:center;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

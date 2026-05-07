@@ -1,0 +1,1577 @@
+{
+  "version": "2.0_secure",
+  "timestamp": "2026-04-14T19:31:47.341Z",
+  "propData": {
+    "accounts": [
+      {
+        "id": "acc_1774991262454",
+        "firm": "The5ers",
+        "size": 5000,
+        "cost": 39,
+        "login": "25794904",
+        "status": "funded",
+        "phase": "1",
+        "objective": 10,
+        "rules": {
+          "maxDD": 10,
+          "dailyDD": 5,
+          "minWD": 190
+        }
+      },
+      {
+        "id": "acc_1774991402334",
+        "firm": "Blueberry Funded",
+        "size": 5000,
+        "cost": 28,
+        "status": "lost",
+        "phase": "2",
+        "objective": 5,
+        "rules": {
+          "maxDD": 10,
+          "dailyDD": 5,
+          "minWD": 100
+        }
+      },
+      {
+        "id": "acc_1774991430246",
+        "firm": "Blueberry Funded",
+        "size": 5000,
+        "cost": 0.01,
+        "login": "5042894",
+        "status": "challenge",
+        "phase": "1",
+        "objective": 10,
+        "rules": {
+          "maxDD": 10,
+          "dailyDD": 5,
+          "minWD": 100
+        }
+      }
+    ],
+    "trades": [
+      {
+        "id": "trd_1774991684790",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-31",
+        "type": "algo",
+        "result": 31.65,
+        "tps": "6",
+        "sls": "1",
+        "notes": ""
+      },
+      {
+        "id": "trd_1775001837150",
+        "accId": "acc_1774991402334",
+        "date": "2025-12-12",
+        "type": "manual",
+        "instrument": "Euro",
+        "direction": "long",
+        "result": 98.4
+      },
+      {
+        "id": "trd_1775004897216",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-25",
+        "type": "algo",
+        "result": 12.4,
+        "tps": "",
+        "sls": ""
+      },
+      {
+        "id": "trd_1775004924001",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-25",
+        "type": "manual",
+        "instrument": "Libra",
+        "direction": "short",
+        "result": 10.35
+      },
+      {
+        "id": "trd_1775004950423",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-25",
+        "type": "manual",
+        "instrument": "Oro",
+        "direction": "short",
+        "result": 18.65
+      },
+      {
+        "id": "trd_1775005011327",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-26",
+        "type": "algo",
+        "result": -1.39,
+        "notes": ""
+      },
+      {
+        "id": "trd_1775005052207",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-27",
+        "type": "algo",
+        "result": -7.92,
+        "notes": ""
+      },
+      {
+        "id": "trd_1775005070432",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-27",
+        "type": "manual",
+        "instrument": "Euro",
+        "direction": "short",
+        "result": 23.8
+      },
+      {
+        "id": "trd_1775005159607",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-30",
+        "type": "algo",
+        "result": 34.34,
+        "notes": ""
+      },
+      {
+        "id": "trd_1775005185535",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-30",
+        "type": "manual",
+        "instrument": "Euro",
+        "direction": "long",
+        "result": 26.4
+      },
+      {
+        "id": "trd_1775005210232",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-30",
+        "type": "manual",
+        "instrument": "Oro",
+        "direction": "short",
+        "result": 29.24
+      },
+      {
+        "id": "trd_1775005405128",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-24",
+        "type": "manual",
+        "instrument": "Oro",
+        "direction": "short",
+        "result": -189.95
+      },
+      {
+        "id": "trd_1775042383387",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-01",
+        "type": "algo",
+        "result": 3.77,
+        "notes": ""
+      },
+      {
+        "id": "trd_1775042505420",
+        "accId": "acc_1774991262454",
+        "date": "2026-03-24",
+        "type": "manual",
+        "instrument": "Oro",
+        "direction": "long",
+        "result": 0.44
+      },
+      {
+        "id": "trd_1775057651877",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-01",
+        "type": "manual",
+        "instrument": "Libra",
+        "direction": "short",
+        "result": -1.08
+      },
+      {
+        "id": "trd_1775075521592",
+        "accId": "acc_1774991402334",
+        "date": "2025-12-12",
+        "type": "manual",
+        "instrument": "Oro",
+        "direction": "long",
+        "result": 24.6
+      },
+      {
+        "id": "trd_1775141287314",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-02",
+        "type": "algo",
+        "result": -29.06,
+        "tps": "0",
+        "sls": "3"
+      },
+      {
+        "id": "trd_1775141303738",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-02",
+        "type": "manual",
+        "instrument": "Euro",
+        "direction": "long",
+        "result": 25
+      },
+      {
+        "id": "trd_1775228079741",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-03",
+        "type": "algo",
+        "result": 0.46,
+        "tps": "1",
+        "sls": "1"
+      },
+      {
+        "id": "trd_1775474160954",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-06",
+        "type": "algo",
+        "result": -13.43,
+        "tps": "0",
+        "sls": "3"
+      },
+      {
+        "id": "trd_1775488804350",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-06",
+        "type": "manual",
+        "instrument": "Euro",
+        "direction": "sell",
+        "result": -32.5,
+        "netPnl": -35.1
+      },
+      {
+        "id": "trd_1775574871144",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-07",
+        "type": "algo",
+        "result": -24.98,
+        "tps": "3",
+        "sls": "5"
+      },
+      {
+        "id": "trd_1775574898566",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-07",
+        "type": "manual",
+        "instrument": "Libra",
+        "direction": "buy",
+        "result": 16.74,
+        "netPnl": 14.259999999999998
+      },
+      {
+        "id": "trd_1775574921662",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-07",
+        "type": "manual",
+        "instrument": "Libra",
+        "direction": "sell",
+        "result": -35.15,
+        "netPnl": -36.629999999999995
+      },
+      {
+        "id": "trd_1775574949166",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-07",
+        "type": "manual",
+        "instrument": "Oro",
+        "direction": "sell",
+        "result": 23.05,
+        "netPnl": 22.59
+      },
+      {
+        "id": "trd_mt5_4646359",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-16",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": -35.4,
+        "netPnl": -39.6
+      },
+      {
+        "id": "trd_mt5_4652585",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-16",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": -40.8,
+        "netPnl": -45
+      },
+      {
+        "id": "trd_mt5_4746530",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-17",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": 30,
+        "netPnl": 29.58
+      },
+      {
+        "id": "trd_mt5_4750189",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-17",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": 30,
+        "netPnl": 25.8
+      },
+      {
+        "id": "trd_mt5_4765638",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-17",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": 30,
+        "netPnl": 25.8
+      },
+      {
+        "id": "trd_mt5_4846563",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-18",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": -31.68,
+        "netPnl": -32.1
+      },
+      {
+        "id": "trd_mt5_4854503",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-18",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": -36.54,
+        "netPnl": -36.96
+      },
+      {
+        "id": "trd_mt5_4980250",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-19",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": 30,
+        "netPnl": 25.8
+      },
+      {
+        "id": "trd_mt5_5015206",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-19",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": 30,
+        "netPnl": 25.8
+      },
+      {
+        "id": "trd_mt5_5114965",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-20",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "buy",
+        "result": -36.6,
+        "netPnl": -40.800000000000004
+      },
+      {
+        "id": "trd_mt5_5117879",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-20",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": -51.48,
+        "netPnl": -51.9
+      },
+      {
+        "id": "trd_mt5_5350688",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-24",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": 30,
+        "netPnl": 29.58
+      },
+      {
+        "id": "trd_mt5_5396022",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-25",
+        "type": "algo",
+        "instrument": "GBPUSD.pi",
+        "direction": "buy",
+        "result": 0.24,
+        "netPnl": 0.16999999999999998
+      },
+      {
+        "id": "trd_mt5_5396118",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-25",
+        "type": "algo",
+        "instrument": "GBPUSD.pi",
+        "direction": "buy",
+        "result": -0.17,
+        "netPnl": -0.24000000000000002
+      },
+      {
+        "id": "trd_mt5_5438524",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-25",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": 16.5,
+        "netPnl": 12.3
+      },
+      {
+        "id": "trd_mt5_5441567",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-25",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "sell",
+        "result": 24.48,
+        "netPnl": 24.06
+      },
+      {
+        "id": "trd_mt5_5658994",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-27",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "sell",
+        "result": -21,
+        "netPnl": -25.2
+      },
+      {
+        "id": "trd_mt5_5757963",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-30",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "buy",
+        "result": 51,
+        "netPnl": 46.8
+      },
+      {
+        "id": "trd_mt5_5764606",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-30",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "sell",
+        "result": 19.5,
+        "netPnl": 19.29
+      },
+      {
+        "id": "trd_mt5_5783177",
+        "accId": "acc_1774991430246",
+        "date": "2026-03-30",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "buy",
+        "result": -24,
+        "netPnl": -28.2
+      },
+      {
+        "id": "trd_mt5_5984126",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-01",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": 0.54,
+        "netPnl": -1.3499999999999999
+      },
+      {
+        "id": "trd_mt5_6074671",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-02",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "buy",
+        "result": -18,
+        "netPnl": -22.2
+      },
+      {
+        "id": "trd_mt5_6220576",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-06",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "sell",
+        "result": -28.8,
+        "netPnl": -33
+      },
+      {
+        "id": "trd_mt5_6308859",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-07",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "buy",
+        "result": 14.1,
+        "netPnl": 9.899999999999999
+      },
+      {
+        "id": "trd_mt5_6318550",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-07",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": -29.97,
+        "netPnl": -32.56
+      },
+      {
+        "id": "trd_mt5_533867065",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-08",
+        "type": "algo",
+        "instrument": "GBPUSD",
+        "direction": "sell",
+        "result": -9.52,
+        "netPnl": -9.68
+      },
+      {
+        "id": "trd_mt5_534100150",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "EURUSD",
+        "direction": "sell",
+        "result": 28.56,
+        "netPnl": 26.52
+      },
+      {
+        "id": "trd_mt5_534135986",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "EURUSD",
+        "direction": "sell",
+        "result": -35.64,
+        "netPnl": -38.28
+      },
+      {
+        "id": "trd_mt5_534222828",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "GBPUSD",
+        "direction": "buy",
+        "result": 29.58,
+        "netPnl": 27.54
+      },
+      {
+        "id": "trd_mt5_534242506",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "XAUUSD",
+        "direction": "buy",
+        "result": -26.4,
+        "netPnl": -26.68
+      },
+      {
+        "id": "trd_mt5_534294705",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "GBPUSD",
+        "direction": "buy",
+        "result": -34.98,
+        "netPnl": -37.62
+      },
+      {
+        "id": "trd_mt5_6420897",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "sell",
+        "result": 43.04,
+        "netPnl": 39.47
+      },
+      {
+        "id": "trd_mt5_6426220",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "sell",
+        "result": -27,
+        "netPnl": -31.2
+      },
+      {
+        "id": "trd_mt5_6438569",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "buy",
+        "result": 13,
+        "netPnl": 9.43
+      },
+      {
+        "id": "trd_mt5_6441074",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": -25.5,
+        "netPnl": -25.71
+      },
+      {
+        "id": "trd_mt5_6448032",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-08",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "buy",
+        "result": -27,
+        "netPnl": -31.2
+      },
+      {
+        "id": "trd_mt5_534475275",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-09",
+        "type": "algo",
+        "instrument": "NAS100",
+        "direction": "buy",
+        "result": 0.17,
+        "netPnl": 0.17
+      },
+      {
+        "id": "trd_mt5_534476551",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-09",
+        "type": "algo",
+        "instrument": "DAX40",
+        "direction": "buy",
+        "result": -10.19,
+        "netPnl": -10.19
+      },
+      {
+        "id": "trd_mt5_534644438",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-09",
+        "type": "algo",
+        "instrument": "SP500",
+        "direction": "buy",
+        "result": 0.02,
+        "netPnl": 0.02
+      },
+      {
+        "id": "trd_mt5_534697470",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-09",
+        "type": "algo",
+        "instrument": "GBPUSD",
+        "direction": "sell",
+        "result": 0.03,
+        "netPnl": -0.09
+      },
+      {
+        "id": "trd_mt5_534987576",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-09",
+        "type": "manual",
+        "instrument": "EURUSD",
+        "direction": "buy",
+        "result": 29.04,
+        "netPnl": 26.4
+      },
+      {
+        "id": "trd_mt5_6526405",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-09",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": 43.48,
+        "netPnl": 42.919999999999995
+      },
+      {
+        "id": "trd_mt5_6546766",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-09",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "buy",
+        "result": 45.6,
+        "netPnl": 41.4
+      },
+      {
+        "id": "trd_mt5_535175016",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-10",
+        "type": "algo",
+        "instrument": "NZDUSD",
+        "direction": "buy",
+        "result": -2.22,
+        "netPnl": -2.58
+      },
+      {
+        "id": "trd_mt5_535230932",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-10",
+        "type": "algo",
+        "instrument": "US30",
+        "direction": "buy",
+        "result": -0.07,
+        "netPnl": -0.07
+      },
+      {
+        "id": "trd_mt5_535362715",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-10",
+        "type": "algo",
+        "instrument": "USDCAD",
+        "direction": "sell",
+        "result": 0.51,
+        "netPnl": 0.22999999999999998
+      },
+      {
+        "id": "trd_mt5_535380444",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-10",
+        "type": "algo",
+        "instrument": "SP500",
+        "direction": "buy",
+        "result": 1.82,
+        "netPnl": 1.82
+      },
+      {
+        "id": "trd_mt5_535532996",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-10",
+        "type": "manual",
+        "instrument": "EURUSD",
+        "direction": "sell",
+        "result": -35.5,
+        "netPnl": -38.34
+      },
+      {
+        "id": "trd_mt5_6624669",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-10",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "sell",
+        "result": -25.2,
+        "netPnl": -29.4
+      },
+      {
+        "id": "trd_mt5_536244049",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-13",
+        "type": "manual",
+        "instrument": "XAUUSD",
+        "direction": "buy",
+        "result": 29.04,
+        "netPnl": 28.48
+      },
+      {
+        "id": "trd_mt5_536308819",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-13",
+        "type": "manual",
+        "instrument": "XAUUSD",
+        "direction": "sell",
+        "result": 30.8,
+        "netPnl": 30.04
+      },
+      {
+        "id": "trd_mt5_6732543",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-13",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "buy",
+        "result": 43.56,
+        "netPnl": 43.14
+      },
+      {
+        "id": "trd_mt5_6742800",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-13",
+        "type": "manual",
+        "instrument": "XAUUSD.pi",
+        "direction": "sell",
+        "result": 13.28,
+        "netPnl": 12.719999999999999
+      },
+      {
+        "id": "trd_mt5_6749382",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-13",
+        "type": "manual",
+        "instrument": "GBPUSD.pi",
+        "direction": "sell",
+        "result": 18.96,
+        "netPnl": 15.670000000000002
+      },
+      {
+        "id": "trd_mt5_536685137",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-14",
+        "type": "algo",
+        "instrument": "NZDUSD",
+        "direction": "buy",
+        "result": 11.52,
+        "netPnl": 11.04
+      },
+      {
+        "id": "trd_mt5_536967007",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-14",
+        "type": "algo",
+        "instrument": "US30",
+        "direction": "buy",
+        "result": -0.35,
+        "netPnl": -0.35
+      },
+      {
+        "id": "trd_mt5_537129099",
+        "accId": "acc_1774991262454",
+        "date": "2026-04-14",
+        "type": "manual",
+        "instrument": "EURUSD",
+        "direction": "sell",
+        "result": 28.88,
+        "netPnl": 25.84
+      },
+      {
+        "id": "trd_mt5_6842263",
+        "accId": "acc_1774991430246",
+        "date": "2026-04-14",
+        "type": "manual",
+        "instrument": "EURUSD.pi",
+        "direction": "sell",
+        "result": 35.4,
+        "netPnl": 31.2
+      }
+    ],
+    "cashflow": [
+      {
+        "id": "flw_1775075489545",
+        "type": "withdrawal",
+        "date": "2025-12-12",
+        "accId": "acc_1774991402334",
+        "amount": 123,
+        "split": 80,
+        "netAmount": 98.4,
+        "desc": "Payout"
+      },
+      {
+        "id": "flw_1775075935760",
+        "type": "expense",
+        "date": "2025-04-14",
+        "desc": "Blueberry Funded 5K",
+        "amount": 28
+      },
+      {
+        "id": "flw_1775075958800",
+        "type": "expense",
+        "date": "2025-08-31",
+        "desc": "The5ers 5K",
+        "amount": 39
+      }
+    ],
+    "sessionDiary": {
+      "2026-03-24": {
+        "note": "Empiezo el Registro. Operacion para poner en balance la cuenta.",
+        "error": true,
+        "planFulfilled": false
+      },
+      "2026-03-25": {
+        "note": "Cumpli el plan.",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-03-26": {
+        "note": "Se dio una pegada a noticia y no valia la pena arriesgar",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-03-27": {
+        "note": "Cumpli el plan. Hubo varias fugas",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-03-30": {
+        "note": "Cumpli el plan. Bien cortado post 2 TP",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-03-31": {
+        "note": "Cancele las ordenes previo a la noticia. Bien gestionado",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-01": {
+        "note": "Cerre en BE por noticia. Cumpli el plan",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-02": {
+        "note": "Cumpli el plan",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-03": {
+        "note": "No Opere",
+        "error": false
+      },
+      "2026-04-06": {
+        "note": "Cumpli el plan",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-07": {
+        "note": "Cumpli el Plan. No tomo 1 pq no me dio set up en mt y desp 2 tp que por volatilidad y error de calculo me dieron menos",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-08": {
+        "note": "Cumpli el plan",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-09": {
+        "note": "Cumpli el plan. Se fue una en el oro que no se activo",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-10": {
+        "note": "Cumpli el plan. Hubo varias fugas",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-13": {
+        "note": "Cumpli el plan, 2 TP y afuera. Dio 1 mas pero ya estaba el profit diario.",
+        "error": false,
+        "planFulfilled": true
+      },
+      "2026-04-14": {
+        "note": "Cumpli muy bien. 1 set up se dio en la noticia y no pude tomarlo y otro no me confirmo en ambas plataformas asique lo desestime. ",
+        "error": false,
+        "planFulfilled": true
+      }
+    }
+  },
+  "journal": {
+    "trades": [
+      {
+        "id": 1774450345008,
+        "date": "2026-03-25",
+        "time": "08:20",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/b54BQQr6/"
+      },
+      {
+        "id": 1774451187570,
+        "date": "2026-03-25",
+        "time": "09:00",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/Xlxxtp0G/"
+      },
+      {
+        "id": 1774451287378,
+        "date": "2026-03-25",
+        "time": "09:15",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "Sin imagen"
+      },
+      {
+        "id": 1774452488386,
+        "date": "2026-03-25",
+        "time": "12:15",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/BwsSZGZ4/"
+      },
+      {
+        "id": 1774528947027,
+        "date": "2026-03-26",
+        "time": "09:30",
+        "asset": "GBPUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/zkcRmmFR/"
+      },
+      {
+        "id": 1774530814556,
+        "date": "2026-03-26",
+        "time": "10:00",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/Xo2xwnJv/"
+      },
+      {
+        "id": 1774552027555,
+        "date": "2026-03-26",
+        "time": "11:50",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/8gRLiC1w/"
+      },
+      {
+        "id": 1774612329454,
+        "date": "2026-03-27",
+        "time": "08:10",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/zcmXENob/"
+      },
+      {
+        "id": 1774615550958,
+        "date": "2026-03-27",
+        "time": "09:20",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/xGsaGgiY/"
+      },
+      {
+        "id": 1774620944945,
+        "date": "2026-03-27",
+        "time": "11:00",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/fnMRCslx/"
+      },
+      {
+        "id": 1774869525077,
+        "date": "2026-03-30",
+        "time": "08:10",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/62bP1RhE/"
+      },
+      {
+        "id": 1774869945923,
+        "date": "2026-03-30",
+        "time": "07:55",
+        "asset": "GBPUSD",
+        "direction": "Compra",
+        "zone": "Zona extrema",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/MmkyvL5Y/"
+      },
+      {
+        "id": 1774877523692,
+        "date": "2026-03-30",
+        "time": "09:30",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/NtNw0p6O/"
+      },
+      {
+        "id": "1774883447826",
+        "date": "2026-03-30",
+        "time": "12:05",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona extrema",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/EKAz7zZU/"
+      },
+      {
+        "id": 1774965127087,
+        "date": "2026-03-31",
+        "time": "10:45",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/Rsuq8y65/"
+      },
+      {
+        "id": "1774965249437",
+        "date": "2026-03-31",
+        "time": "10:50",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/1kxcQdwi/"
+      },
+      {
+        "id": 1774968743654,
+        "date": "2026-03-31",
+        "time": "11:35",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/8LSOAgIV/"
+      },
+      {
+        "id": "1775051698917",
+        "date": "2026-04-01",
+        "time": "10:30",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 30,
+        "imageLink": "https://www.tradingview.com/x/E7KFAzlN/"
+      },
+      {
+        "id": 1775057172926,
+        "date": "2026-04-01",
+        "time": "12:05",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/NK95PPta/"
+      },
+      {
+        "id": 1775057540829,
+        "date": "2026-04-01",
+        "time": "12:05",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/gwC4yYRC/"
+      },
+      {
+        "id": 1775126998306,
+        "date": "2026-04-02",
+        "time": "07:35",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona extrema",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/7a4jddzJ/"
+      },
+      {
+        "id": 1775130036452,
+        "date": "2026-04-02",
+        "time": "08:20",
+        "asset": "GBPUSD",
+        "direction": "Compra",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/bJPua3jm/"
+      },
+      {
+        "id": 1775140821720,
+        "date": "2026-04-02",
+        "time": "08:30",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/xNqMWx5N/"
+      },
+      {
+        "id": 1775485686836,
+        "date": "2026-04-06",
+        "time": "11:15",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/xnnx5NzI/"
+      },
+      {
+        "id": 1775488630854,
+        "date": "2026-04-06",
+        "time": "12:00",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/V9XS1PPS/"
+      },
+      {
+        "id": 1775563788731,
+        "date": "2026-04-07",
+        "time": "09:05",
+        "asset": "GBPUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/aSENW7uA/"
+      },
+      {
+        "id": 1775571824696,
+        "date": "2026-04-07",
+        "time": "11:05",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/PSp90VaW/"
+      },
+      {
+        "id": 1775572125647,
+        "date": "2026-04-07",
+        "time": "11:10",
+        "asset": "GBPUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/vv9mrbl9/"
+      },
+      {
+        "id": 1775573357927,
+        "date": "2026-04-07",
+        "time": "11:30",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/Ewfaib5s/"
+      },
+      {
+        "id": "1775573477414",
+        "date": "2026-04-07",
+        "time": "11:45",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/BcTYbwyx/"
+      },
+      {
+        "id": 1775574338880,
+        "date": "2026-04-07",
+        "time": "11:50",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/5anUgdkd/"
+      },
+      {
+        "id": 1775651212005,
+        "date": "2026-04-08",
+        "time": "09:05",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/Ezse5muM/"
+      },
+      {
+        "id": 1775652175787,
+        "date": "2026-04-08",
+        "time": "09:35",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/UJdq3oZv/"
+      },
+      {
+        "id": 1775655324678,
+        "date": "2026-04-08",
+        "time": "10:10",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/WPDW0adI/"
+      },
+      {
+        "id": 1775656460850,
+        "date": "2026-04-08",
+        "time": "10:50",
+        "asset": "GBPUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/Rb7l0Gn7/"
+      },
+      {
+        "id": 1775658421227,
+        "date": "2026-04-08",
+        "time": "11:15",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/uHHKreHH/"
+      },
+      {
+        "id": 1775660290194,
+        "date": "2026-04-08",
+        "time": "11:55",
+        "asset": "GBPUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/gbLh02jT/"
+      },
+      {
+        "id": 1775734561695,
+        "date": "2026-04-09",
+        "time": "08:05",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/kiAUGP7E/"
+      },
+      {
+        "id": 1775739226692,
+        "date": "2026-04-09",
+        "time": "09:45",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/ybSKe2xo/"
+      },
+      {
+        "id": 1775745397160,
+        "date": "2026-04-09",
+        "time": "10:50",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/gMqCAyrQ/"
+      },
+      {
+        "id": 1775747791781,
+        "date": "2026-04-09",
+        "time": "12:10",
+        "asset": "EURUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/MPaSfQNy/"
+      },
+      {
+        "id": 1775820960449,
+        "date": "2026-04-10",
+        "time": "08:20",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/9eKxNy7Z/"
+      },
+      {
+        "id": 1775827363088,
+        "date": "2026-04-10",
+        "time": "10:00",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "SL",
+        "pnl": -30,
+        "imageLink": "https://www.tradingview.com/x/WngC55Oy/"
+      },
+      {
+        "id": 1775832357390,
+        "date": "2026-04-10",
+        "time": "11:30",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/QrFfcqez/"
+      },
+      {
+        "id": 1775832689395,
+        "date": "2026-04-10",
+        "time": "11:45",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/rvaH0lJN/"
+      },
+      {
+        "id": 1775832998618,
+        "date": "2026-04-10",
+        "time": "11:30",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/ia3Mfe2z/"
+      },
+      {
+        "id": 1776077291435,
+        "date": "2026-04-13",
+        "time": "07:30",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/kcR04uEw/"
+      },
+      {
+        "id": 1776084356696,
+        "date": "2026-04-13",
+        "time": "09:20",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/74JIZO2k/"
+      },
+      {
+        "id": 1776087293230,
+        "date": "2026-04-13",
+        "time": "10:30",
+        "asset": "XAUUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/RocHIY5W/"
+      },
+      {
+        "id": 1776090285360,
+        "date": "2026-04-13",
+        "time": "11:20",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "TP 1",
+        "pnl": 15,
+        "imageLink": "https://www.tradingview.com/x/Tfjy9mYt/"
+      },
+      {
+        "id": 1776104812751,
+        "date": "2026-04-13",
+        "time": "12:35",
+        "asset": "XAUUSD",
+        "direction": "Compra",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/JR2iWRfK/"
+      },
+      {
+        "id": 1776104935246,
+        "date": "2026-04-13",
+        "time": "11:55",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona intermedia",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/mS1dm8qn/"
+      },
+      {
+        "id": 1776175631313,
+        "date": "2026-04-14",
+        "time": "10:40",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/2yiHLTCa/"
+      },
+      {
+        "id": 1776176567549,
+        "date": "2026-04-14",
+        "time": "11:00",
+        "asset": "GBPUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "TP 2",
+        "pnl": 45,
+        "imageLink": "https://www.tradingview.com/x/p9GC4Tzr/"
+      },
+      {
+        "id": 1776180046940,
+        "date": "2026-04-14",
+        "time": "12:00",
+        "asset": "EURUSD",
+        "direction": "Venta",
+        "zone": "Zona extrema",
+        "resultType": "FUGA",
+        "pnl": 0,
+        "imageLink": "https://www.tradingview.com/x/8CHkHruK/"
+      }
+    ],
+    "userBalance": "5000"
+  }
+}

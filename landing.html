@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropPilot - Elite Prop Firm Tracking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: rgba(20, 20, 20, 0.7);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --primary: #8b5cf6;
+            --primary-glow: rgba(139, 92, 246, 0.5);
+            --accent: #0ea5e9;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.15), transparent 25%);
+            background-attachment: fixed;
+        }
+        
+        h1, h2, h3, .logo { font-family: 'Outfit', sans-serif; }
+
+        /* Glass Nav */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 20px 5%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(5, 5, 5, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--surface-border);
+            transition: all 0.3s ease;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+        .logo span { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; margin-left: 35px; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: #fff; }
+        .btn-nav { background: rgba(255,255,255,0.05); border: 1px solid var(--surface-border); padding: 8px 24px; border-radius: 30px; color: #fff !important; }
+        .btn-nav:hover { background: rgba(255,255,255,0.1); }
+
+        /* Premium Hero */
+        .hero { 
+            padding: 200px 5% 120px; text-align: center; max-width: 1100px; margin: 0 auto;
+            position: relative;
+        }
+        .hero-badge { 
+            display: inline-block; padding: 8px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 600; margin-bottom: 30px;
+            background: rgba(139, 92, 246, 0.1); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        
+        h1 { font-size: 5rem; line-height: 1.05; margin-bottom: 30px; letter-spacing: -2px; font-weight: 800; }
+        h1 span { background: linear-gradient(to right, #fff, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.3rem; color: var(--text-dim); margin-bottom: 50px; max-width: 700px; margin-inline: auto; font-weight: 400; }
+        
+        .cta-group { display: flex; gap: 25px; justify-content: center; }
+        .btn { 
+            display: inline-block; padding: 18px 40px; border-radius: 12px; font-weight: 600; font-size: 1.1rem; 
+            text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer;
+            font-family: 'Outfit', sans-serif; letter-spacing: 0.5px;
+        }
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary), #4f46e5); color: #fff; 
+            box-shadow: 0 10px 30px -10px var(--primary-glow);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-primary:hover { 
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 20px 40px -10px var(--primary-glow); 
+        }
+        .btn-secondary { 
+            background: rgba(255,255,255,0.03); color: var(--text); 
+            border: 1px solid var(--surface-border); backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); transform: translateY(-3px); }
+
+        /* Floating App Preview */
+        .app-preview-container {
+            perspective: 1000px; margin: -50px auto 150px; max-width: 1100px; padding: 0 20px;
+        }
+        .app-preview { 
+            border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); 
+            box-shadow: 0 30px 100px -20px rgba(0,0,0,1), 0 0 40px 0 rgba(139, 92, 246, 0.2); 
+            background: #111; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+            transform: rotateX(10deg); transition: transform 0.5s ease;
+            position: relative;
+        }
+        .app-preview-container:hover .app-preview { transform: rotateX(0deg); }
+        .app-preview::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        }
+
+        /* Bento Grid Features */
+        .features { padding: 100px 5%; position: relative; }
+        .section-title { text-align: center; font-size: 3rem; margin-bottom: 20px; letter-spacing: -1px; }
+        .section-subtitle { text-align: center; color: var(--text-dim); margin-bottom: 80px; font-size: 1.2rem; }
+        
+        .bento-grid { 
+            display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 280px; 
+            gap: 25px; max-width: 1200px; margin: 0 auto; 
+        }
+        .bento-card { 
+            background: var(--surface); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 24px; border: 1px solid var(--surface-border); 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; overflow: hidden;
+        }
+        .bento-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s; pointer-events: none;
+        }
+        .bento-card:hover::before { opacity: 1; }
+        .bento-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .bento-wide { grid-column: span 2; }
+        .bento-tall { grid-row: span 2; }
+        
+        .feature-icon { 
+            font-size: 2rem; margin-bottom: 20px; display: inline-flex; align-items: center; justify-content: center;
+            width: 60px; height: 60px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05);
+        }
+        .bento-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .bento-card p { color: var(--text-dim); font-size: 1rem; line-height: 1.5; }
+
+        /* Premium Pricing */
+        .pricing { padding: 150px 5%; max-width: 1100px; margin: 0 auto; }
+        .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 60px; }
+        
+        .price-card { 
+            background: var(--surface); backdrop-filter: blur(20px); padding: 50px; border-radius: 32px; 
+            border: 1px solid var(--surface-border); display: flex; flex-direction: column;
+            transition: transform 0.3s;
+        }
+        .price-card:hover { transform: translateY(-5px); }
+        .price-card.pro { 
+            background: linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(15,10,30,0.9) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.4); position: relative;
+            box-shadow: 0 0 80px rgba(139, 92, 246, 0.1);
+        }
+        .pro-badge { 
+            position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); 
+            background: linear-gradient(90deg, var(--primary), var(--accent)); color: #fff; 
+            padding: 8px 24px; border-radius: 30px; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        .price-tier { font-family: 'Outfit', sans-serif; font-size: 1.2rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .price { font-size: 4rem; font-weight: 800; margin: 15px 0 30px; font-family: 'Outfit', sans-serif; line-height: 1; }
+        .price span { font-size: 1.1rem; color: var(--text-dim); font-weight: 400; }
+        
+        .features-list { list-style: none; margin-bottom: 40px; flex-grow: 1; }
+        .features-list li { margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px; color: #cbd5e1; font-size: 1.05rem; }
+        .features-list li.check::before { content: "✦"; color: var(--primary); font-size: 1.2rem; line-height: 1; }
+        .features-list li.cross::before { content: "✕"; color: #475569; font-size: 1rem; line-height: 1.2; }
+
+        /* Footer */
+        footer { padding: 60px 5%; text-align: center; border-top: 1px solid var(--surface-border); color: var(--text-dim); }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 3.5rem; }
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .bento-wide, .bento-tall { grid-column: span 1; grid-row: span 1; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Prop<span>Pilot</span></div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#" class="btn btn-nav">Download Free</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">The Standard for Funded Traders</div>
+        <h1>Manage your Prop Firms <br><span>like a Real Business.</span></h1>
+        <p>Drop the spreadsheets. Track multiple funded accounts, monitor daily drawdowns, analyze real payouts, and maintain an offline, private trade journal.</p>
+        <div class="cta-group">
+            <a href="#download" class="btn btn-primary">Download for Windows</a>
+            <a href="#pricing" class="btn btn-secondary">View Pro License</a>
+        </div>
+    </section>
+
+    <div class="app-preview-container">
+        <div class="app-preview">
+            <div style="text-align:center;">
+                <h2 style="font-size: 2.5rem; color: rgba(255,255,255,0.2); font-weight:800;">High-Res App Dashboard Mockup Here</h2>
+            </div>
+        </div>
+    </div>
+
+    <section id="features" class="features">
+        <h2 class="section-title">Built for the Professional Edge</h2>
+        <p class="section-subtitle">Everything you need to secure and scale your funding.</p>
+        
+        <div class="bento-grid">
+            <div class="bento-card bento-wide">
+                <div class="feature-icon">💼</div>
+                <h3>Multi-Account Ecosystem</h3>
+                <p>Consolidate all your prop firm challenges and funded accounts into a single dashboard. Separate evaluation phases from real master accounts effortlessly.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>100% Offline & Private</h3>
+                <p>Your trading data belongs to you. PropPilot runs locally on your machine. No cloud, no subscription lock-ins.</p>
+            </div>
+            <div class="bento-card bento-tall">
+                <div class="feature-icon">📊</div>
+                <h3>Dynamic Strategy Journal</h3>
+                <p>Configure the app to fit your exact trading model. Custom assets, personal entry criteria, and tailored result types built for Forex, Crypto, or Futures traders.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon">💰</div>
+                <h3>True Payout Tracking</h3>
+                <p>Track your actual ROI. Compare the real money spent on challenges against the actual payouts received.</p>
+            </div>
+            <div class="bento-card">
+                <div class="feature-icon">⚡</div>
+                <h3>1-Click MT5 Import</h3>
+                <p>Stop manual entry. Import your MetaTrader 5 history directly into your journal in seconds.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">One-Time Payment. Lifetime Edge.</h2>
+        <p class="section-subtitle">Start for free. Upgrade when you are ready to scale.</p>
+        
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div class="price-tier">Evaluation Tier</div>
+                <div class="price">$0 <span>/ forever</span></div>
+                <p style="color:var(--text-dim); margin-bottom: 30px;">Perfect for your first challenge.</p>
+                <ul class="features-list">
+                    <li class="check">1 Active Account</li>
+                    <li class="check">Up to 50 trades per month</li>
+                    <li class="check">Basic Capital Tracking</li>
+                    <li class="check">Daily Text Diary</li>
+                    <li class="cross">MT5 Import</li>
+                    <li class="cross">Advanced Journal Analytics</li>
+                </ul>
+                <a href="#download" class="btn btn-secondary" style="text-align:center; width:100%;">Download Free</a>
+            </div>
+
+            <div class="price-card pro">
+                <div class="pro-badge">LIFETIME LICENSE</div>
+                <div class="price-tier" style="color: var(--primary);">Professional Tier</div>
+                <div class="price">$49 <span>/ one-time</span></div>
+                <p style="color:#cbd5e1; margin-bottom: 30px;">For the serious funded trader.</p>
+                <ul class="features-list">
+                    <li class="check">Unlimited Accounts</li>
+                    <li class="check">Unlimited Trades</li>
+                    <li class="check">Advanced Capital Tracking</li>
+                    <li class="check">Daily Text Diary</li>
+                    <li class="check">Automated MT5 Import</li>
+                    <li class="check">Full Dynamic Journal Suite</li>
+                    <li class="check">Priority Support & Updates</li>
+                </ul>
+                <a href="https://example-gumroad.com/l/proppilot" target="_blank" class="btn btn-primary" style="text-align:center; width:100%;">Get Lifetime Access</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="font-size: 1.2rem; margin-bottom:10px; color:#555;">Prop<span style="background: none; color:#777; -webkit-text-fill-color: initial;">Pilot</span></div>
+        <p>© 2024 PropPilot. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

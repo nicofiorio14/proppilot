@@ -1,0 +1,45 @@
+{
+  "name": "proppilot",
+  "productName": "PropPilot",
+  "version": "1.0.0",
+  "description": "Premium Trading Journal and Analytics Tool",
+  "author": "nicofiorio14",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.proppilot.app",
+    "productName": "PropPilot",
+    "directories": {
+      "output": "dist"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "nicofiorio14",
+        "repo": "proppilot"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.3",
+    "xlsx": "^0.18.5"
+  }
+}

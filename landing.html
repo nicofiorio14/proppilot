@@ -168,6 +168,10 @@
         /* Footer */
         footer { padding: 60px 5%; text-align: center; border-top: 1px solid var(--surface-border); color: var(--text-dim); }
 
+        /* Animations */
+        [data-aos] { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        [data-aos].aos-animate { opacity: 1; transform: translateY(0); }
+
         @media (max-width: 900px) {
             h1 { font-size: 3.5rem; }
             .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
@@ -176,6 +180,18 @@
             .nav-links { display: none; }
         }
     </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('aos-animate');
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+        });
+    </script>
 </head>
 <body>
 
@@ -184,29 +200,27 @@
         <div class="nav-links">
             <a href="#features">Features</a>
             <a href="#pricing">Pricing</a>
-            <a href="#" class="btn btn-nav">Download Free</a>
+            <a href="https://github.com/nicofiorio14/proppilot/releases/latest" class="btn btn-nav">Download Free</a>
         </div>
     </nav>
 
-    <section class="hero">
+    <section class="hero" data-aos>
         <div class="hero-badge">The Standard for Funded Traders</div>
         <h1>Manage your Prop Firms <br><span>like a Real Business.</span></h1>
         <p>Drop the spreadsheets. Track multiple funded accounts, monitor daily drawdowns, analyze real payouts, and maintain an offline, private trade journal.</p>
         <div class="cta-group">
-            <a href="#download" class="btn btn-primary">Download for Windows</a>
+            <a href="https://github.com/nicofiorio14/proppilot/releases/latest" class="btn btn-primary">Download for Windows</a>
             <a href="#pricing" class="btn btn-secondary">View Pro License</a>
         </div>
     </section>
 
-    <div class="app-preview-container">
+    <div class="app-preview-container" data-aos>
         <div class="app-preview">
-            <div style="text-align:center;">
-                <h2 style="font-size: 2.5rem; color: rgba(255,255,255,0.2); font-weight:800;">High-Res App Dashboard Mockup Here</h2>
-            </div>
+            <img src="assets/mockup_v2.png" alt="PropPilot Dashboard Mockup" style="width:100%; height:100%; object-fit:cover;">
         </div>
     </div>
 
-    <section id="features" class="features">
+    <section id="features" class="features" data-aos>
         <h2 class="section-title">Built for the Professional Edge</h2>
         <p class="section-subtitle">Everything you need to secure and scale your funding.</p>
         
@@ -239,7 +253,7 @@
         </div>
     </section>
 
-    <section id="pricing" class="pricing">
+    <section id="pricing" class="pricing" data-aos>
         <h2 class="section-title">One-Time Payment. Lifetime Edge.</h2>
         <p class="section-subtitle">Start for free. Upgrade when you are ready to scale.</p>
         
@@ -256,7 +270,7 @@
                     <li class="cross">MT5 Import</li>
                     <li class="cross">Advanced Journal Analytics</li>
                 </ul>
-                <a href="#download" class="btn btn-secondary" style="text-align:center; width:100%;">Download Free</a>
+                <a href="https://github.com/nicofiorio14/proppilot/releases/latest" class="btn btn-secondary" style="text-align:center; width:100%;">Download Free</a>
             </div>
 
             <div class="price-card pro">
@@ -280,7 +294,7 @@
 
     <footer>
         <div class="logo" style="font-size: 1.2rem; margin-bottom:10px; color:#555;">Prop<span style="background: none; color:#777; -webkit-text-fill-color: initial;">Pilot</span></div>
-        <p>© 2024 PropPilot. All rights reserved.</p>
+        <p>© 2026 PropPilot. All rights reserved.</p>
     </footer>
 
 </body>

@@ -1155,10 +1155,16 @@ window.updateCriteriaLabel = function(val) {
         
         // Chart
         const ctx = document.getElementById('repEquityChart').getContext('2d');
+        
+        // Global Chart Defaults
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
         if(dashReportChart) dashReportChart.destroy();
         
         const dataByDate = {};
-        trades.forEach(t => {
+        trades.sort((a,b) => a.date.localeCompare(b.date)).forEach(t => {
             if(!dataByDate[t.date]) dataByDate[t.date] = 0;
             dataByDate[t.date] += (t.netPnl || t.result || 0);
         });
@@ -1171,12 +1177,14 @@ window.updateCriteriaLabel = function(val) {
             data: {
                 labels: ['Inicio', ...sortedDates],
                 datasets: [{
-                    label: 'Capital',
+                    label: 'Equity',
                     data: [startCapital, ...chartData],
-                    borderColor: '#bb86fc',
-                    backgroundColor: 'rgba(187, 134, 252, 0.1)',
+                    borderColor: '#a855f7',
+                    backgroundColor: 'rgba(168, 85, 247, 0.1)',
                     fill: true,
-                    tension: 0.1
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 0
                 }]
             },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { grid: { color: '#333' } } } }
@@ -1920,15 +1928,51 @@ window.updateCriteriaLabel = function(val) {
             let cumulative = 0;
             const equityData = sortedByDate.map(t => { cumulative += (t.pnl || 0); return cumulative; });
             if (equityChart) equityChart.destroy();
-            equityChart = new Chart(ctx1, { type: 'line', data: { labels: sortedByDate.map((t, i) => `#${i+1}`), datasets: [{ label: 'Capital', data: equityData, borderColor: '#bb86fc', backgroundColor: 'rgba(187, 134, 252, 0.1)', fill: true, tension: 0.4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: '#333' } }, y: { grid: { color: '#333' } } } } });
+            equityChart = new Chart(ctx1, { 
+                type: 'line', 
+                data: { 
+                    labels: sortedByDate.map((t, i) => `#${i+1}`), 
+                    datasets: [{ 
+                        label: 'Capital', 
+                        data: equityData, 
+                        borderColor: '#a855f7', 
+                        backgroundColor: 'rgba(168, 85, 247, 0.1)', 
+                        fill: true, 
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 2
+                    }] 
+                }, 
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    plugins: { legend: { display: false } }, 
+                    scales: { 
+                        x: { grid: { display: false } }, 
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' } } 
+                    } 
+                } 
+            });
             // Dynamic bar chart from config
             const allTypes = getResultTypes();
-            const chartColors = ['#03dac6', '#018786', '#cf6679', '#ffb74d', '#bb86fc', '#3b82f6', '#f59e0b', '#ef4444'];
+            const chartColors = ['#10b981', '#059669', '#ef4444', '#f59e0b', '#a855f7', '#3b82f6', '#f59e0b', '#ef4444'];
             const labels = allTypes.map(r => r.label);
             const data = allTypes.map(r => activeTrades.filter(t => t.resultType === r.id).length);
             const bgColors = allTypes.map((r, i) => chartColors[i % chartColors.length]);
             if (distributionChart) distributionChart.destroy();
-            distributionChart = new Chart(ctx2, { type: 'bar', data: { labels, datasets: [{ label: 'Cantidad', data, backgroundColor: bgColors }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: '#333' } }, y: { grid: { color: '#333' }, beginAtZero: true } } } });
+            distributionChart = new Chart(ctx2, { 
+                type: 'bar', 
+                data: { labels, datasets: [{ label: 'Cantidad', data, backgroundColor: bgColors, borderRadius: 6 }] }, 
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    plugins: { legend: { display: false } }, 
+                    scales: { 
+                        x: { grid: { display: false } }, 
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, beginAtZero: true } 
+                    } 
+                } 
+            });
         }
 
         function saveData() { DataService.save('trades', journalTrades); }
